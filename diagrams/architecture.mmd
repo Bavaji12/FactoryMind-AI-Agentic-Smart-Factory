@@ -1,0 +1,20 @@
+flowchart TD
+  UI[Frontend Dashboard] <-->|REST + WebSocket| API[FastAPI Backend]
+  API --> ORCH[Agent Orchestration Engine]
+  ORCH --> MON[Monitoring Agent]
+  ORCH --> PRED[Predictive Intelligence Agent]
+  MON -->|structured anomaly report| PRED
+  PRED --> DEC[Decision Agent]
+  DEC --> EXEC[Execution Agent]
+  EXEC --> HUMAN{Human approval required?}
+  HUMAN -->|Critical: wait| APPROVAL[Human Approval]
+  HUMAN -->|Non-critical| WORKFLOW[Workflow completion]
+  APPROVAL -->|Approve| WORKFLOW
+  APPROVAL -->|Reject| REJECT[Rejected workflow]
+  API <--> DB[(Database)]
+  API --> TWIN[Digital Twin State API + browser 3D]
+  TWIN -. optional USD export .-> USD[OpenUSD]
+  USD -. manual workflow .-> OMNI[Omniverse]
+  PRED -. optional .-> NIM[NVIDIA NIM / Nemotron]
+  PRED -. optional .-> EMB[NVIDIA Embedding Model]
+  ORCH -. adapter path only .-> NEMO[NeMo Agent Toolkit]

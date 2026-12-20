@@ -1,0 +1,14 @@
+.env
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+factorymind.db
+*.db
+node_modules/
+dist/
+coverage/
+*.tsbuildinfo
+backend/exports/
+.DS_Store

@@ -1,0 +1,10 @@
+.metric-charts-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px;margin-top:13px}
+.compact-chart-panel{min-height:172px;padding:13px}
+.chart-small{height:112px;margin-top:9px}
+.twin-machine-picker{display:flex;gap:7px;flex-wrap:wrap;padding:9px 12px;border-top:1px solid #252e28}
+.twin-machine-picker button{display:flex;align-items:center;gap:6px;padding:6px 8px;background:#0e1310;border:1px solid #273129;border-radius:5px;color:#aab6ac;font:8px "DM Mono",monospace;cursor:pointer}
+.twin-machine-picker button.selected{border-color:#5b9e66;color:#bbf3c1;background:#17231a}
+.twin-machine-picker button i{height:6px;width:6px;border-radius:50%}
+.twin-machine-picker button small{color:#7d8b80;font:8px "DM Mono",monospace}
+@media(max-width:900px){.metric-charts-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:650px){.metric-charts-grid{grid-template-columns:1fr}}

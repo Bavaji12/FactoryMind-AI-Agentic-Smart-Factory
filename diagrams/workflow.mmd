@@ -1,0 +1,27 @@
+sequenceDiagram
+  participant SIM as Sensor Simulator
+  participant MON as Monitoring Agent
+  participant PRED as Predictive Agent
+  participant DEC as Decision Agent
+  participant EXEC as Execution Agent
+  participant HUMAN as Human Operator
+  participant DB as SQLite
+  participant UI as Dashboard / Digital Twin
+  SIM->>MON: Sensor reading
+  MON->>PRED: Anomaly report + recent history
+  PRED->>DEC: Risk, evidence, maintenance recommendation
+  DEC->>EXEC: Prioritized corrective action
+  EXEC->>DB: Persist workflow + agent messages
+  alt Critical action
+    EXEC->>HUMAN: Request approval
+    alt Approved
+      HUMAN->>EXEC: Approve
+      EXEC->>DB: Record approval + simulated state update
+    else Rejected
+      HUMAN->>EXEC: Reject
+      EXEC->>DB: Record rejection
+    end
+  else Non-critical action
+    EXEC->>DB: Record recommendation, complete
+  end
+  DB-->>UI: REST refresh and WebSocket workflow event
