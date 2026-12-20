@@ -1,4 +1,4 @@
-const API_URL = import.meta.env.VITE_API_URL ?? "http://127.0.0.1:8000";
+const API_URL = import.meta.env.VITE_API_URL ?? "";
 
 export async function request<T>(path: string, init?: RequestInit): Promise<T> {
   const response = await fetch(`${API_URL}${path}`, {
@@ -49,4 +49,5 @@ export const api = {
   },
 };
 
-export const WS_URL = import.meta.env.VITE_WS_URL ?? "ws://127.0.0.1:8000/ws/factory";
+const websocketProtocol = window.location.protocol === "https:" ? "wss:" : "ws:";
+export const WS_URL = import.meta.env.VITE_WS_URL ?? `${websocketProtocol}//${window.location.host}/ws/factory`;

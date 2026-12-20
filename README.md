@@ -82,6 +82,10 @@ npm run dev
 
 Open <http://127.0.0.1:5173>. The API and WebSocket default to `127.0.0.1:8000`.
 
+## Public deployment (Render)
+
+The repository includes a Render Blueprint and a Dockerfile for a single-origin deployment (the FastAPI service serves the built React app and API). To publish it, sign in to Render, choose **New → Blueprint**, connect this GitHub repository, and approve the `factorymind-ai` free web service. Render will display the generated `https://…onrender.com` address when the first deployment is ready. Free instances may sleep when idle; this demo's SQLite database is temporary and can reset on restart/deploy.
+
 ### Tests and production build
 
 ```powershell

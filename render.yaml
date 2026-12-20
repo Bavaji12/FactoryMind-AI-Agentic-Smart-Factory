@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: factorymind-ai
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    healthCheckPath: /api/health
+    envVars:
+      - key: DATABASE_URL
+        value: sqlite:////tmp/factorymind.db
+      - key: SIMULATION_INTERVAL_SECONDS
+        value: "2"
