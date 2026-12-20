@@ -1,3 +1,5 @@
+# Live Link: https://factorymind-ai-jbqq.onrender.com/
+
 # FactoryMind AI — Agentic Smart Factory
 
 FactoryMind AI is a local-first smart-factory simulation demonstrating how four specialized software agents can collaborate on sensor monitoring, explainable predictive maintenance, operational decisions, and human-gated workflows. It includes a real FastAPI/SQLite backend, WebSocket telemetry, and a React operations dashboard with an interactive Three.js factory view.
