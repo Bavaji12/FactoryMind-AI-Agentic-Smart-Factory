@@ -14,7 +14,7 @@ class Settings:
     nim_model = os.getenv("NVIDIA_NIM_MODEL", "nvidia/nemotron-4-340b-instruct")
     embedding_model = os.getenv("NVIDIA_EMBEDDING_MODEL", "nvidia/nv-embedqa-e5-v5")
     frontend_origin = os.getenv("FRONTEND_ORIGIN", "http://localhost:5173")
-    data_dir = Path(__file__).resolve().parents[1] / "data"
+    data_dir = Path(__file__).resolve().parent / "data"
 
 
 settings = Settings()
